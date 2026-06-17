@@ -1,0 +1,89 @@
+export type CustomerTier = 'new' | 'regular' | 'loyal';
+
+export interface Customer {
+  id: number;
+  name: string;
+  phone: string;
+  address?: string;
+  weddingAnniversary?: string;
+  birthday?: string;
+  familyId?: string;
+  familyRole?: string;
+  tier: CustomerTier;
+  totalVisits: number;
+  totalSpent: number;
+  lastVisitDate?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Photoshoot {
+  id: number;
+  customerId: number;
+  shootDate: string;
+  shootType: string;
+  packageName: string;
+  amount: number;
+  photoCount: number;
+  notes?: string;
+  thumbnailUrl?: string;
+  createdAt: string;
+}
+
+export interface Followup {
+  id: number;
+  customerId: number;
+  followupDate: string;
+  followupType: 'anniversary' | 'inactive' | 'other';
+  channel: 'phone' | 'wechat' | 'visit';
+  content: string;
+  feedback?: string;
+  hasAppointment: boolean;
+  appointmentDate?: string;
+  createdAt: string;
+}
+
+export interface FamilyMember {
+  customerId: number;
+  name: string;
+  relationship: string;
+  tier: CustomerTier;
+  totalVisits: number;
+  totalSpent: number;
+}
+
+export interface Family {
+  id: string;
+  familyName: string;
+  members: FamilyMember[];
+}
+
+export interface StatsOverview {
+  todayFollowups: number;
+  monthFollowups: number;
+  conversionRate: number;
+  loyalCustomerCount: number;
+}
+
+export interface TierBreakdown {
+  tier: CustomerTier;
+  count: number;
+  percentage: number;
+  totalSpent: number;
+}
+
+export interface MonthlyStats {
+  month: string;
+  followupCount: number;
+  appointmentCount: number;
+  conversionRate: number;
+  repeatCustomerCount: number;
+  repeatCustomerRate: number;
+}
+
+export interface PendingFollowupCustomer extends Customer {
+  followupReason: 'anniversary' | 'inactive';
+  anniversaryType?: 'wedding' | 'birthday' | 'other';
+  daysUntil?: number;
+  daysInactive?: number;
+}
