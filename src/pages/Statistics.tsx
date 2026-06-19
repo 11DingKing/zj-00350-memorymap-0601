@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 import {
   BarChart,
   Bar,
@@ -13,11 +13,15 @@ import {
   PieChart,
   Pie,
   Cell,
-} from 'recharts';
-import { TrendingUp, Users, Star, Repeat } from 'lucide-react';
-import { statisticsApi } from '../api/client';
-import type { TierBreakdown, MonthlyStats, StatsOverview } from '../../shared/types';
-import { formatCurrency, getTierLabel } from '../utils';
+} from "recharts";
+import { TrendingUp, Users, Star, Repeat } from "lucide-react";
+import { statisticsApi } from "../api/client";
+import type {
+  TierBreakdown,
+  MonthlyStats,
+  StatsOverview,
+} from "../../shared/types";
+import { formatCurrency, getTierLabel } from "../utils";
 
 export default function Statistics() {
   const [overview, setOverview] = useState<StatsOverview | null>(null);
@@ -41,16 +45,16 @@ export default function Statistics() {
       setTierBreakdown(tierData);
       setMonthlyStats(monthlyData);
     } catch (error) {
-      console.error('加载统计数据失败:', error);
+      console.error("加载统计数据失败:", error);
     } finally {
       setLoading(false);
     }
   };
 
   const tierColors: Record<string, string> = {
-    loyal: '#8B2635',
-    regular: '#C17817',
-    new: '#2F4F4F',
+    loyal: "#8B2635",
+    regular: "#C17817",
+    new: "#2F4F4F",
   };
 
   const pieData = tierBreakdown.map((item) => ({
@@ -61,7 +65,7 @@ export default function Statistics() {
   }));
 
   const monthlyChartData = monthlyStats.map((item) => ({
-    month: item.month.replace('-', '年') + '月',
+    month: item.month.replace("-", "年") + "月",
     回访量: item.followupCount,
     预约量: item.appointmentCount,
     转化率: item.conversionRate,
@@ -82,13 +86,14 @@ export default function Statistics() {
         <h1 className="font-display text-3xl font-bold text-warm-brown">
           数据统计
         </h1>
-        <p className="text-warm-brown/60 mt-1">
-          用数据洞察每一位老主顾的价值
-        </p>
+        <p className="text-warm-brown/60 mt-1">用数据洞察每一位老主顾的价值</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-1" style={{ animationFillMode: 'forwards' }}>
+        <div
+          className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-1"
+          style={{ animationFillMode: "forwards" }}
+        >
           <div className="flex items-start justify-between">
             <div>
               <p className="text-warm-brown/60 text-sm mb-1">铁杆客户</p>
@@ -104,13 +109,19 @@ export default function Statistics() {
             <div className="flex items-center justify-between text-sm">
               <span className="text-warm-brown/50">累计消费贡献</span>
               <span className="font-semibold text-warm-brown">
-                {formatCurrency(tierBreakdown.find(t => t.tier === 'loyal')?.totalSpent || 0)}
+                {formatCurrency(
+                  tierBreakdown.find((t) => t.tier === "loyal")?.totalSpent ||
+                    0,
+                )}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-2" style={{ animationFillMode: 'forwards' }}>
+        <div
+          className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-2"
+          style={{ animationFillMode: "forwards" }}
+        >
           <div className="flex items-start justify-between">
             <div>
               <p className="text-warm-brown/60 text-sm mb-1">本月回访量</p>
@@ -132,7 +143,10 @@ export default function Statistics() {
           </div>
         </div>
 
-        <div className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-3" style={{ animationFillMode: 'forwards' }}>
+        <div
+          className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-3"
+          style={{ animationFillMode: "forwards" }}
+        >
           <div className="flex items-start justify-between">
             <div>
               <p className="text-warm-brown/60 text-sm mb-1">客户总数</p>
@@ -148,20 +162,31 @@ export default function Statistics() {
             <div className="flex items-center justify-between text-sm">
               <span className="text-warm-brown/50">总消费额</span>
               <span className="font-semibold text-warm-brown">
-                {formatCurrency(tierBreakdown.reduce((sum, t) => sum + t.totalSpent, 0))}
+                {formatCurrency(
+                  tierBreakdown.reduce((sum, t) => sum + t.totalSpent, 0),
+                )}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-4" style={{ animationFillMode: 'forwards' }}>
+        <div
+          className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-4"
+          style={{ animationFillMode: "forwards" }}
+        >
           <div className="flex items-start justify-between">
             <div>
               <p className="text-warm-brown/60 text-sm mb-1">平均复购率</p>
               <p className="font-display text-3xl font-bold text-old-gold">
                 {monthlyStats.length > 0
-                  ? Math.round(monthlyStats.reduce((sum, m) => sum + m.repeatCustomerRate, 0) / monthlyStats.length)
-                  : 0}%
+                  ? Math.round(
+                      monthlyStats.reduce(
+                        (sum, m) => sum + m.repeatCustomerRate,
+                        0,
+                      ) / monthlyStats.length,
+                    )
+                  : 0}
+                %
               </p>
             </div>
             <div className="w-12 h-12 rounded-xl bg-old-gold/10 flex items-center justify-center">
@@ -203,7 +228,7 @@ export default function Statistics() {
                   </Pie>
                   <Tooltip
                     formatter={(value: number, name: string) => [
-                      `${value} 人 (${pieData.find(d => d.name === name)?.percentage}%)`,
+                      `${value} 人 (${pieData.find((d) => d.name === name)?.percentage}%)`,
                       name,
                     ]}
                   />
@@ -212,7 +237,10 @@ export default function Statistics() {
             </div>
             <div className="flex-1 space-y-4">
               {tierBreakdown.map((item) => (
-                <div key={item.tier} className="flex items-center justify-between">
+                <div
+                  key={item.tier}
+                  className="flex items-center justify-between"
+                >
                   <div className="flex items-center gap-3">
                     <div
                       className="w-4 h-4 rounded-full"
@@ -244,13 +272,16 @@ export default function Statistics() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyChartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F5E6D3" />
-                <XAxis dataKey="month" tick={{ fill: '#8B6914', fontSize: 12 }} />
-                <YAxis tick={{ fill: '#8B6914', fontSize: 12 }} />
+                <XAxis
+                  dataKey="month"
+                  tick={{ fill: "#8B6914", fontSize: 12 }}
+                />
+                <YAxis tick={{ fill: "#8B6914", fontSize: 12 }} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FDF8F0',
-                    border: '1px solid #F5E6D3',
-                    borderRadius: '8px',
+                    backgroundColor: "#FDF8F0",
+                    border: "1px solid #F5E6D3",
+                    borderRadius: "8px",
                   }}
                 />
                 <Legend />
@@ -270,13 +301,13 @@ export default function Statistics() {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={monthlyChartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#F5E6D3" />
-              <XAxis dataKey="month" tick={{ fill: '#8B6914', fontSize: 12 }} />
-              <YAxis tick={{ fill: '#8B6914', fontSize: 12 }} unit="%" />
+              <XAxis dataKey="month" tick={{ fill: "#8B6914", fontSize: 12 }} />
+              <YAxis tick={{ fill: "#8B6914", fontSize: 12 }} unit="%" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#FDF8F0',
-                  border: '1px solid #F5E6D3',
-                  borderRadius: '8px',
+                  backgroundColor: "#FDF8F0",
+                  border: "1px solid #F5E6D3",
+                  borderRadius: "8px",
                 }}
                 formatter={(value: number) => [`${value}%`]}
               />
@@ -286,7 +317,7 @@ export default function Statistics() {
                 dataKey="转化率"
                 stroke="#C17817"
                 strokeWidth={3}
-                dot={{ fill: '#C17817', strokeWidth: 2, r: 5 }}
+                dot={{ fill: "#C17817", strokeWidth: 2, r: 5 }}
                 activeDot={{ r: 7 }}
               />
               <Line
@@ -294,7 +325,7 @@ export default function Statistics() {
                 dataKey="复购率"
                 stroke="#2F4F4F"
                 strokeWidth={3}
-                dot={{ fill: '#2F4F4F', strokeWidth: 2, r: 5 }}
+                dot={{ fill: "#2F4F4F", strokeWidth: 2, r: 5 }}
                 activeDot={{ r: 7 }}
               />
             </LineChart>
@@ -317,7 +348,7 @@ export default function Statistics() {
                   客户数
                 </th>
                 <th className="text-center py-3 px-4 text-warm-brown/60 font-medium">
-                  占比
+                  人数占比
                 </th>
                 <th className="text-right py-3 px-4 text-warm-brown/60 font-medium">
                   累计消费
@@ -329,8 +360,14 @@ export default function Statistics() {
             </thead>
             <tbody>
               {tierBreakdown.map((item) => {
-                const totalSpent = tierBreakdown.reduce((sum, t) => sum + t.totalSpent, 0);
-                const spentPercentage = totalSpent > 0 ? Math.round((item.totalSpent / totalSpent) * 100) : 0;
+                const totalSpent = tierBreakdown.reduce(
+                  (sum, t) => sum + t.totalSpent,
+                  0,
+                );
+                const spentPercentage =
+                  totalSpent > 0
+                    ? Math.round((item.totalSpent / totalSpent) * 100)
+                    : 0;
                 return (
                   <tr
                     key={item.tier}
@@ -361,7 +398,9 @@ export default function Statistics() {
                             }}
                           />
                         </div>
-                        <span className="text-warm-brown">{item.percentage}%</span>
+                        <span className="text-warm-brown">
+                          {item.percentage}%
+                        </span>
                       </div>
                     </td>
                     <td className="text-right py-4 px-4 font-medium text-caramel">
