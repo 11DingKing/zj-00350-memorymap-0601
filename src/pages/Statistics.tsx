@@ -14,7 +14,15 @@ import {
   Pie,
   Cell,
 } from "recharts";
-import { TrendingUp, Users, Star, Repeat } from "lucide-react";
+import {
+  TrendingUp,
+  Users,
+  Star,
+  Repeat,
+  ClipboardList,
+  Target,
+  Zap,
+} from "lucide-react";
 import { statisticsApi } from "../api/client";
 import type {
   TierBreakdown,
@@ -89,7 +97,7 @@ export default function Statistics() {
         <p className="text-warm-brown/60 mt-1">用数据洞察每一位老主顾的价值</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
         <div
           className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-1"
           style={{ animationFillMode: "forwards" }}
@@ -165,6 +173,83 @@ export default function Statistics() {
                 {formatCurrency(
                   tierBreakdown.reduce((sum, t) => sum + t.totalSpent, 0),
                 )}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div
+          className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-1"
+          style={{ animationFillMode: "forwards" }}
+        >
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-warm-brown/60 text-sm mb-1">今日任务总数</p>
+              <p className="font-display text-3xl font-bold text-vintage-red">
+                {overview?.todayTasksTotal || 0}
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-vintage-red/10 flex items-center justify-center">
+              <ClipboardList className="w-6 h-6 text-vintage-red" />
+            </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-cream/50">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-warm-brown/50">已完成</span>
+              <span className="font-semibold text-warm-brown">
+                {overview?.todayTasksCompleted || 0} 个
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-2"
+          style={{ animationFillMode: "forwards" }}
+        >
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-warm-brown/60 text-sm mb-1">当日完成率</p>
+              <p className="font-display text-3xl font-bold text-green-600">
+                {overview?.todayCompletionRate || 0}%
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+              <Target className="w-6 h-6 text-green-600" />
+            </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-cream/50">
+            <div className="w-full h-2 bg-cream rounded-full overflow-hidden">
+              <div
+                className="h-full bg-green-500 rounded-full transition-all duration-500"
+                style={{ width: `${overview?.todayCompletionRate || 0}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="photo-paper rounded-2xl p-6 shadow-card grain-overlay opacity-0 animate-fade-in-up stagger-3"
+          style={{ animationFillMode: "forwards" }}
+        >
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-warm-brown/60 text-sm mb-1">今日预约转化</p>
+              <p className="font-display text-3xl font-bold text-caramel">
+                {overview?.todayTaskConversions || 0}
+              </p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-caramel/10 flex items-center justify-center">
+              <Zap className="w-6 h-6 text-caramel" />
+            </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-cream/50">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-warm-brown/50">回访促成新预约</span>
+              <span className="font-semibold text-caramel">
+                {overview?.todayTaskConversions || 0} 个
               </span>
             </div>
           </div>

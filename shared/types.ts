@@ -63,6 +63,10 @@ export interface StatsOverview {
   monthFollowups: number;
   conversionRate: number;
   loyalCustomerCount: number;
+  todayTasksTotal: number;
+  todayTasksCompleted: number;
+  todayCompletionRate: number;
+  todayTaskConversions: number;
 }
 
 export interface TierBreakdown {
@@ -92,4 +96,45 @@ export interface FollowupStats {
   pendingCount: number;
   totalFollowups: number;
   monthFollowups: number;
+}
+
+export type FollowupTaskStatus =
+  | "pending"
+  | "processing"
+  | "completed"
+  | "cancelled";
+export type FollowupTaskType = "anniversary" | "inactive";
+export type AnniversaryType = "wedding" | "birthday" | "child_birthday";
+export type UrgencyLevel = 1 | 2 | 3 | 4 | 5;
+
+export interface FollowupTask {
+  id: number;
+  customerId: number;
+  customer?: Customer;
+  taskType: FollowupTaskType;
+  anniversaryType?: AnniversaryType;
+  taskDate: string;
+  dueDate: string;
+  urgency: UrgencyLevel;
+  status: FollowupTaskStatus;
+  followupId?: number;
+  followup?: Followup;
+  daysUntil?: number;
+  daysInactive?: number;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface FollowupTaskStats {
+  totalTasks: number;
+  pendingTasks: number;
+  completedTasks: number;
+  completionRate: number;
+  conversionCount: number;
+  conversionRate: number;
+}
+
+export interface FollowupTaskWithCustomer extends FollowupTask {
+  customer: Customer;
 }

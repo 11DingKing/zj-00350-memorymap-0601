@@ -1,4 +1,4 @@
-import { db } from './index';
+import { db } from "./index";
 
 export function initDatabase(): void {
   db.exec(`
@@ -61,6 +61,30 @@ export function initDatabase(): void {
     CREATE INDEX IF NOT EXISTS idx_photoshoots_date ON photoshoots(shoot_date);
     CREATE INDEX IF NOT EXISTS idx_followups_customer ON followups(customer_id);
     CREATE INDEX IF NOT EXISTS idx_followups_date ON followups(followup_date);
+
+    CREATE TABLE IF NOT EXISTS followup_tasks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      customer_id INTEGER NOT NULL,
+      task_type TEXT NOT NULL,
+      anniversary_type TEXT,
+      task_date TEXT NOT NULL,
+      due_date TEXT NOT NULL,
+      urgency INTEGER NOT NULL DEFAULT 3,
+      status TEXT NOT NULL DEFAULT 'pending',
+      followup_id INTEGER,
+      days_until INTEGER,
+      days_inactive INTEGER,
+      notes TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (customer_id) REFERENCES customers(id),
+      FOREIGN KEY (followup_id) REFERENCES followups(id)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_followup_tasks_customer ON followup_tasks(customer_id);
+    CREATE INDEX IF NOT EXISTS idx_followup_tasks_date ON followup_tasks(task_date);
+    CREATE INDEX IF NOT EXISTS idx_followup_tasks_status ON followup_tasks(status);
+    CREATE INDEX IF NOT EXISTS idx_followup_tasks_urgency ON followup_tasks(urgency);
   `);
 }
 
@@ -110,5 +134,26 @@ export function rowToFollowup(row: any) {
     hasAppointment: row.has_appointment === 1,
     appointmentDate: row.appointment_date,
     createdAt: row.created_at,
+  };
+}
+
+export function rowToFollowupTask(row: any) {
+  return {
+    id: row.id,
+    customerId: row.customer_id,
+    taskType: row.task_type,
+    anniversaryType: row.anniversary_type,
+    taskDate: row.task_date,
+    dueDate: row.due_date,
+    urgency: row.urgency,
+    status: row.status,
+    followupId: row.followup_id,
+    daysUntil: row.days_until,
+    daysInactive: row.days_inactive,
+    notes: row.notes,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    followup: undefined,
+    customer: undefined,
   };
 }
