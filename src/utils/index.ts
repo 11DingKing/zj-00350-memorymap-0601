@@ -5,6 +5,13 @@ import type {
   AnniversaryType,
   UrgencyLevel,
 } from "../../shared/types";
+import {
+  getTierLabel as sharedGetTierLabel,
+  getTierBgClass,
+  getTierBorderClass,
+  getTierColor as sharedGetTierColor,
+  calculateCustomerTier,
+} from "../../shared/customerTier";
 
 export function formatCurrency(amount: number): string {
   return `¥${amount.toLocaleString("zh-CN")}`;
@@ -51,37 +58,22 @@ export function getDaysUntilAnniversary(anniversaryStr: string): number | null {
 }
 
 export function getTierLabel(tier: CustomerTier): string {
-  switch (tier) {
-    case "loyal":
-      return "铁杆";
-    case "regular":
-      return "熟客";
-    case "new":
-      return "新客";
-  }
+  return sharedGetTierLabel(tier);
 }
 
 export function getTierColor(tier: CustomerTier): string {
-  switch (tier) {
-    case "loyal":
-      return "bg-[#8B2635] text-white";
-    case "regular":
-      return "bg-[#C17817] text-white";
-    case "new":
-      return "bg-[#2F4F4F] text-white";
-  }
+  return getTierBgClass(tier);
 }
 
 export function getTierBorderColor(tier: CustomerTier): string {
-  switch (tier) {
-    case "loyal":
-      return "border-l-[#8B2635]";
-    case "regular":
-      return "border-l-[#C17817]";
-    case "new":
-      return "border-l-[#2F4F4F]";
-  }
+  return getTierBorderClass(tier);
 }
+
+export function getTierHexColor(tier: CustomerTier): string {
+  return sharedGetTierColor(tier);
+}
+
+export { calculateCustomerTier };
 
 export function getAnniversaryLabel(type: string): string {
   switch (type) {

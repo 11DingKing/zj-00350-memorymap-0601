@@ -29,7 +29,7 @@ import type {
   MonthlyStats,
   StatsOverview,
 } from "../../shared/types";
-import { formatCurrency, getTierLabel } from "../utils";
+import { formatCurrency, getTierLabel, getTierHexColor } from "../utils";
 
 export default function Statistics() {
   const [overview, setOverview] = useState<StatsOverview | null>(null);
@@ -59,17 +59,11 @@ export default function Statistics() {
     }
   };
 
-  const tierColors: Record<string, string> = {
-    loyal: "#8B2635",
-    regular: "#C17817",
-    new: "#2F4F4F",
-  };
-
   const pieData = tierBreakdown.map((item) => ({
     name: getTierLabel(item.tier),
     value: item.count,
     percentage: item.percentage,
-    color: tierColors[item.tier],
+    color: getTierHexColor(item.tier),
   }));
 
   const monthlyChartData = monthlyStats.map((item) => ({
@@ -329,7 +323,7 @@ export default function Statistics() {
                   <div className="flex items-center gap-3">
                     <div
                       className="w-4 h-4 rounded-full"
-                      style={{ backgroundColor: tierColors[item.tier] }}
+                      style={{ backgroundColor: getTierHexColor(item.tier) }}
                     />
                     <span className="font-medium text-warm-brown">
                       {getTierLabel(item.tier)}
@@ -462,7 +456,9 @@ export default function Statistics() {
                       <div className="flex items-center gap-2">
                         <div
                           className="w-3 h-3 rounded-full"
-                          style={{ backgroundColor: tierColors[item.tier] }}
+                          style={{
+                            backgroundColor: getTierHexColor(item.tier),
+                          }}
                         />
                         <span className="font-medium text-warm-brown">
                           {getTierLabel(item.tier)}
@@ -479,7 +475,7 @@ export default function Statistics() {
                             className="h-full rounded-full transition-all"
                             style={{
                               width: `${item.percentage}%`,
-                              backgroundColor: tierColors[item.tier],
+                              backgroundColor: getTierHexColor(item.tier),
                             }}
                           />
                         </div>
