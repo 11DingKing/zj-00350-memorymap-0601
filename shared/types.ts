@@ -1,4 +1,4 @@
-export type CustomerTier = "new" | "regular" | "loyal";
+export type CustomerTier = 'new' | 'regular' | 'loyal';
 
 export interface Customer {
   id: number;
@@ -34,8 +34,8 @@ export interface Followup {
   id: number;
   customerId: number;
   followupDate: string;
-  followupType: "anniversary" | "inactive" | "other";
-  channel: "phone" | "wechat" | "visit";
+  followupType: 'anniversary' | 'inactive' | 'other';
+  channel: 'phone' | 'wechat' | 'visit';
   content: string;
   feedback?: string;
   hasAppointment: boolean;
@@ -86,8 +86,8 @@ export interface MonthlyStats {
 }
 
 export interface PendingFollowupCustomer extends Customer {
-  followupReason: "anniversary" | "inactive";
-  anniversaryType?: "wedding" | "birthday" | "other";
+  followupReason: 'anniversary' | 'inactive';
+  anniversaryType?: 'wedding' | 'birthday' | 'other';
   daysUntil?: number;
   daysInactive?: number;
 }
@@ -98,13 +98,9 @@ export interface FollowupStats {
   monthFollowups: number;
 }
 
-export type FollowupTaskStatus =
-  | "pending"
-  | "processing"
-  | "completed"
-  | "cancelled";
-export type FollowupTaskType = "anniversary" | "inactive";
-export type AnniversaryType = "wedding" | "birthday" | "child_birthday";
+export type FollowupTaskStatus = 'pending' | 'processing' | 'completed' | 'cancelled';
+export type FollowupTaskType = 'anniversary' | 'inactive';
+export type AnniversaryType = 'wedding' | 'birthday' | 'child_birthday';
 export type UrgencyLevel = 1 | 2 | 3 | 4 | 5;
 
 export interface FollowupTask {

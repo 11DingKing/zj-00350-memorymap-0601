@@ -1,11 +1,6 @@
 import { db } from '../db';
 import { rowToCustomer } from '../db/init';
-import type {
-  FollowupTaskType,
-  AnniversaryType,
-  UrgencyLevel,
-  Customer,
-} from '../../shared/types';
+import type { FollowupTaskType, AnniversaryType, UrgencyLevel, Customer } from '../../shared/types';
 
 export interface FollowupRuleConfig {
   anniversaryWarningDays: number;
@@ -33,16 +28,9 @@ export interface RuleMatchResult {
   daysInactive?: number;
 }
 
-function getDaysUntilAnniversary(
-  anniversaryDate: string,
-  today: Date = new Date(),
-): number {
+function getDaysUntilAnniversary(anniversaryDate: string, today: Date = new Date()): number {
   const anniv = new Date(anniversaryDate);
-  const thisYearAnniv = new Date(
-    today.getFullYear(),
-    anniv.getMonth(),
-    anniv.getDate(),
-  );
+  const thisYearAnniv = new Date(today.getFullYear(), anniv.getMonth(), anniv.getDate());
 
   if (thisYearAnniv < today) {
     thisYearAnniv.setFullYear(today.getFullYear() + 1);

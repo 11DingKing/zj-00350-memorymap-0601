@@ -1,35 +1,20 @@
-import { useState, useEffect } from "react";
-import {
-  PhoneCall,
-  History,
-  Filter,
-  CalendarDays,
-  Clock,
-  FileText,
-} from "lucide-react";
-import CustomerCard from "../components/CustomerCard";
-import FollowupModal from "../components/FollowupModal";
-import { followupApi } from "../api/client";
-import type {
-  PendingFollowupCustomer,
-  Followup,
-  Customer,
-} from "../../shared/types";
-import { formatDate, getChannelLabel, getAnniversaryLabel } from "../utils";
+import { useState, useEffect } from 'react';
+import { PhoneCall, History, Filter, CalendarDays, FileText } from 'lucide-react';
+import CustomerCard from '../components/CustomerCard';
+import FollowupModal from '../components/FollowupModal';
+import { followupApi } from '../api/client';
+import type { PendingFollowupCustomer, Followup, Customer } from '../../shared/types';
+import { formatDate, getChannelLabel } from '../utils';
 
 export default function FollowupList() {
-  const [pendingCustomers, setPendingCustomers] = useState<
-    PendingFollowupCustomer[]
-  >([]);
+  const [pendingCustomers, setPendingCustomers] = useState<PendingFollowupCustomer[]>([]);
   const [followupHistory, setFollowupHistory] = useState<Followup[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"pending" | "history">("pending");
-  const [filterType, setFilterType] = useState<
-    "all" | "anniversary" | "inactive"
-  >("all");
+  const [activeTab, setActiveTab] = useState<'pending' | 'history'>('pending');
+  const [filterType, setFilterType] = useState<'all' | 'anniversary' | 'inactive'>('all');
   const [selectedCustomer, setSelectedCustomer] = useState<{
     customer: Customer;
-    type: "anniversary" | "inactive" | "other";
+    type: 'anniversary' | 'inactive' | 'other';
   } | null>(null);
 
   useEffect(() => {
@@ -46,7 +31,7 @@ export default function FollowupList() {
       setPendingCustomers(pendingData);
       setFollowupHistory(historyData);
     } catch (error) {
-      console.error("加载回访数据失败:", error);
+      console.error('加载回访数据失败:', error);
     } finally {
       setLoading(false);
     }
@@ -56,13 +41,11 @@ export default function FollowupList() {
     loadData();
   };
 
-  const monthStart = new Date().toISOString().substring(0, 7) + "-01";
-  const monthFollowups = followupHistory.filter(
-    (f) => f.followupDate >= monthStart,
-  );
+  const monthStart = new Date().toISOString().substring(0, 7) + '-01';
+  const monthFollowups = followupHistory.filter((f) => f.followupDate >= monthStart);
 
   const filteredPending =
-    filterType === "all"
+    filterType === 'all'
       ? pendingCustomers
       : pendingCustomers.filter((c) => c.followupReason === filterType);
 
@@ -70,9 +53,7 @@ export default function FollowupList() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-3xl font-bold text-warm-brown">
-            回访管理
-          </h1>
+          <h1 className="font-display text-3xl font-bold text-warm-brown">回访管理</h1>
           <p className="text-warm-brown/60 mt-1">用心维护每一位老主顾</p>
         </div>
       </div>
@@ -122,11 +103,11 @@ export default function FollowupList() {
       <div className="photo-paper rounded-xl shadow-card overflow-hidden">
         <div className="flex border-b border-cream/50">
           <button
-            onClick={() => setActiveTab("pending")}
+            onClick={() => setActiveTab('pending')}
             className={`flex-1 px-6 py-4 text-center transition-colors font-medium ${
-              activeTab === "pending"
-                ? "text-caramel border-b-2 border-caramel bg-caramel/5"
-                : "text-warm-brown/60 hover:text-warm-brown"
+              activeTab === 'pending'
+                ? 'text-caramel border-b-2 border-caramel bg-caramel/5'
+                : 'text-warm-brown/60 hover:text-warm-brown'
             }`}
           >
             <span className="flex items-center justify-center gap-2">
@@ -135,11 +116,11 @@ export default function FollowupList() {
             </span>
           </button>
           <button
-            onClick={() => setActiveTab("history")}
+            onClick={() => setActiveTab('history')}
             className={`flex-1 px-6 py-4 text-center transition-colors font-medium ${
-              activeTab === "history"
-                ? "text-caramel border-b-2 border-caramel bg-caramel/5"
-                : "text-warm-brown/60 hover:text-warm-brown"
+              activeTab === 'history'
+                ? 'text-caramel border-b-2 border-caramel bg-caramel/5'
+                : 'text-warm-brown/60 hover:text-warm-brown'
             }`}
           >
             <span className="flex items-center justify-center gap-2">
@@ -150,22 +131,24 @@ export default function FollowupList() {
         </div>
 
         <div className="p-6">
-          {activeTab === "pending" && (
+          {activeTab === 'pending' && (
             <>
               <div className="flex items-center gap-3 mb-6">
                 <Filter className="w-4 h-4 text-warm-brown/50" />
                 {[
-                  { value: "all", label: "全部" },
-                  { value: "anniversary", label: "纪念日临近" },
-                  { value: "inactive", label: "久未到店" },
+                  { value: 'all', label: '全部' },
+                  { value: 'anniversary', label: '纪念日临近' },
+                  { value: 'inactive', label: '久未到店' },
                 ].map((option) => (
                   <button
                     key={option.value}
-                    onClick={() => setFilterType(option.value as any)}
+                    onClick={() =>
+                      setFilterType(option.value as 'all' | 'anniversary' | 'inactive')
+                    }
                     className={`px-4 py-1.5 rounded-full text-sm transition-colors ${
                       filterType === option.value
-                        ? "bg-caramel text-white"
-                        : "bg-cream/50 text-warm-brown/60 hover:bg-cream"
+                        ? 'bg-caramel text-white'
+                        : 'bg-cream/50 text-warm-brown/60 hover:bg-cream'
                     }`}
                   >
                     {option.label}
@@ -189,7 +172,7 @@ export default function FollowupList() {
                       key={customer.id}
                       className="flex items-center gap-4 opacity-0 animate-fade-in-up"
                       style={{
-                        animationFillMode: "forwards",
+                        animationFillMode: 'forwards',
                         animationDelay: `${index * 0.05}s`,
                       }}
                     >
@@ -214,7 +197,7 @@ export default function FollowupList() {
             </>
           )}
 
-          {activeTab === "history" && (
+          {activeTab === 'history' && (
             <>
               {loading ? (
                 <div className="flex items-center justify-center py-12">
@@ -232,7 +215,7 @@ export default function FollowupList() {
                       key={followup.id}
                       className="bg-cream/30 rounded-xl p-4 opacity-0 animate-fade-in-up"
                       style={{
-                        animationFillMode: "forwards",
+                        animationFillMode: 'forwards',
                         animationDelay: `${index * 0.03}s`,
                       }}
                     >
@@ -244,11 +227,11 @@ export default function FollowupList() {
                           <span className="text-sm text-warm-brown/50">
                             {formatDate(followup.followupDate)}
                           </span>
-                          {followup.followupType !== "other" && (
+                          {followup.followupType !== 'other' && (
                             <span className="px-2 py-0.5 rounded text-xs bg-caramel/10 text-caramel">
-                              {followup.followupType === "anniversary"
-                                ? "纪念日回访"
-                                : "沉睡客户唤醒"}
+                              {followup.followupType === 'anniversary'
+                                ? '纪念日回访'
+                                : '沉睡客户唤醒'}
                             </span>
                           )}
                         </div>

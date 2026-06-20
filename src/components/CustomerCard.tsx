@@ -23,19 +23,17 @@ export default function CustomerCard({ customer, showFollowupInfo }: CustomerCar
     <div
       onClick={() => navigate(`/customers/${customer.id}`)}
       className={`photo-paper rounded-xl p-4 shadow-card hover:shadow-card-hover transition-all duration-300 cursor-pointer border-l-4 ${getTierBorderColor(
-        customer.tier
+        customer.tier,
       )} group opacity-0 animate-fade-in-up`}
       style={{ animationFillMode: 'forwards' }}
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
-            <h3 className="font-display text-lg font-semibold text-warm-brown">
-              {customer.name}
-            </h3>
+            <h3 className="font-display text-lg font-semibold text-warm-brown">{customer.name}</h3>
             <span
               className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${getTierColor(
-                customer.tier
+                customer.tier,
               )}`}
             >
               {getTierLabel(customer.tier)}
@@ -46,10 +44,8 @@ export default function CustomerCard({ customer, showFollowupInfo }: CustomerCar
             <div className="flex items-center gap-2 text-sm text-vintage-red mb-2">
               <Calendar className="w-4 h-4" />
               <span>
-                {pending.daysUntil === 0
-                  ? '今天'
-                  : `${pending.daysUntil}天后`}
-                是{getAnniversaryLabel(pending.anniversaryType || '')}
+                {pending.daysUntil === 0 ? '今天' : `${pending.daysUntil}天后`}是
+                {getAnniversaryLabel(pending.anniversaryType || '')}
               </span>
             </div>
           )}
@@ -82,9 +78,7 @@ export default function CustomerCard({ customer, showFollowupInfo }: CustomerCar
             {customer.lastVisitDate && (
               <div className="text-right">
                 <p className="text-xs text-warm-brown/50">最近到店</p>
-                <p className="text-sm text-warm-brown">
-                  {formatDate(customer.lastVisitDate)}
-                </p>
+                <p className="text-sm text-warm-brown">{formatDate(customer.lastVisitDate)}</p>
               </div>
             )}
           </div>

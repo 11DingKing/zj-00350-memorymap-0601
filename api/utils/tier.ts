@@ -8,13 +8,9 @@ import {
   calculateCustomerStats,
   TIER_CONFIGS,
   TIER_ORDER,
-} from "../../shared/customerTier";
-import type { CustomerTier } from "../../shared/types";
-import type {
-  TierConfig,
-  TierThreshold,
-  CustomerStats,
-} from "../../shared/customerTier";
+} from '../../shared/customerTier';
+import type { CustomerTier } from '../../shared/types';
+import type { TierConfig, TierThreshold, CustomerStats } from '../../shared/customerTier';
 
 export {
   calculateCustomerTier,

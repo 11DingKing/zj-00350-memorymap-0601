@@ -1,5 +1,5 @@
-import { db } from "../db";
-import { calculateCustomerTier } from "../../shared/customerTier";
+import { db } from '../db';
+import { calculateCustomerTier } from '../../shared/customerTier';
 
 export function recalculateCustomerStats(customerId: number): void {
   const stats = db

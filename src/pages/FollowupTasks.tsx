@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import {
   ClipboardList,
   RefreshCw,
@@ -16,15 +16,15 @@ import {
   Zap,
   Target,
   TrendingUp,
-} from "lucide-react";
-import { followupTaskApi } from "../api/client";
+} from 'lucide-react';
+import { followupTaskApi } from '../api/client';
 import type {
   FollowupTaskWithCustomer,
   FollowupTaskStats,
   FollowupTaskStatus,
   FollowupTaskType,
   UrgencyLevel,
-} from "../../shared/types";
+} from '../../shared/types';
 import {
   formatDate,
   getChannelLabel,
@@ -37,29 +37,24 @@ import {
   getUrgencyDotColor,
   getTierLabel,
   getTierColor,
-} from "../utils";
+} from '../utils';
 
 export default function FollowupTasks() {
   const [tasks, setTasks] = useState<FollowupTaskWithCustomer[]>([]);
   const [stats, setStats] = useState<FollowupTaskStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
-  const [filterStatus, setFilterStatus] = useState<
-    "all" | FollowupTaskStatus
-  >("all");
-  const [filterType, setFilterType] = useState<"all" | FollowupTaskType>("all");
-  const [filterUrgency, setFilterUrgency] = useState<"all" | UrgencyLevel>(
-    "all",
-  );
-  const [selectedTask, setSelectedTask] =
-    useState<FollowupTaskWithCustomer | null>(null);
+  const [filterStatus, setFilterStatus] = useState<'all' | FollowupTaskStatus>('all');
+  const [filterType, setFilterType] = useState<'all' | FollowupTaskType>('all');
+  const [filterUrgency, setFilterUrgency] = useState<'all' | UrgencyLevel>('all');
+  const [selectedTask, setSelectedTask] = useState<FollowupTaskWithCustomer | null>(null);
   const [showCompleteModal, setShowCompleteModal] = useState(false);
   const [completeForm, setCompleteForm] = useState({
-    channel: "phone" as "phone" | "wechat" | "visit",
-    content: "",
-    feedback: "",
+    channel: 'phone' as 'phone' | 'wechat' | 'visit',
+    content: '',
+    feedback: '',
     hasAppointment: false,
-    appointmentDate: "",
+    appointmentDate: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -78,7 +73,7 @@ export default function FollowupTasks() {
       setTasks(tasksData);
       setStats(statsData);
     } catch (error) {
-      console.error("加载回访任务失败:", error);
+      console.error('加载回访任务失败:', error);
     } finally {
       setLoading(false);
     }
@@ -91,8 +86,8 @@ export default function FollowupTasks() {
       alert(result.message);
       loadData();
     } catch (error) {
-      console.error("生成任务失败:", error);
-      alert("生成任务失败，请重试");
+      console.error('生成任务失败:', error);
+      alert('生成任务失败，请重试');
     } finally {
       setGenerating(false);
     }
@@ -100,21 +95,21 @@ export default function FollowupTasks() {
 
   const handleStartTask = async (task: FollowupTaskWithCustomer) => {
     try {
-      await followupTaskApi.updateStatus(task.id, "processing");
+      await followupTaskApi.updateStatus(task.id, 'processing');
       loadData();
     } catch (error) {
-      console.error("更新任务状态失败:", error);
+      console.error('更新任务状态失败:', error);
     }
   };
 
   const handleOpenCompleteModal = (task: FollowupTaskWithCustomer) => {
     setSelectedTask(task);
     setCompleteForm({
-      channel: "phone",
-      content: "",
-      feedback: "",
+      channel: 'phone',
+      content: '',
+      feedback: '',
       hasAppointment: false,
-      appointmentDate: "",
+      appointmentDate: '',
     });
     setSuccess(false);
     setShowCompleteModal(true);
@@ -134,52 +129,49 @@ export default function FollowupTasks() {
         loadData();
       }, 1500);
     } catch (error) {
-      console.error("完成任务失败:", error);
-      alert("保存失败，请重试");
+      console.error('完成任务失败:', error);
+      alert('保存失败，请重试');
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleCancelTask = async (task: FollowupTaskWithCustomer) => {
-    if (!confirm("确定要取消这个任务吗？")) return;
+    if (!confirm('确定要取消这个任务吗？')) return;
     try {
-      await followupTaskApi.updateStatus(task.id, "cancelled");
+      await followupTaskApi.updateStatus(task.id, 'cancelled');
       loadData();
     } catch (error) {
-      console.error("取消任务失败:", error);
+      console.error('取消任务失败:', error);
     }
   };
 
   const filteredTasks = tasks.filter((task) => {
-    if (filterStatus !== "all" && task.status !== filterStatus) return false;
-    if (filterType !== "all" && task.taskType !== filterType) return false;
-    if (filterUrgency !== "all" && task.urgency !== filterUrgency)
-      return false;
+    if (filterStatus !== 'all' && task.status !== filterStatus) return false;
+    if (filterType !== 'all' && task.taskType !== filterType) return false;
+    if (filterUrgency !== 'all' && task.urgency !== filterUrgency) return false;
     return true;
   });
 
   const urgentTasks = filteredTasks.filter((t) => t.urgency >= 4);
 
   const channelOptions = [
-    { value: "phone", label: "电话", icon: PhoneCall },
-    { value: "wechat", label: "微信", icon: MessageCircle },
-    { value: "visit", label: "到店", icon: Users },
+    { value: 'phone', label: '电话', icon: PhoneCall },
+    { value: 'wechat', label: '微信', icon: MessageCircle },
+    { value: 'visit', label: '到店', icon: Users },
   ];
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-3xl font-bold text-warm-brown">
-            回访任务工作台
-          </h1>
+          <h1 className="font-display text-3xl font-bold text-warm-brown">回访任务工作台</h1>
           <p className="text-warm-brown/60 mt-1">
-            {new Date().toLocaleDateString("zh-CN", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-              weekday: "long",
+            {new Date().toLocaleDateString('zh-CN', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              weekday: 'long',
             })}
           </p>
         </div>
@@ -188,10 +180,8 @@ export default function FollowupTasks() {
           disabled={generating}
           className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-warm-brown to-caramel text-white rounded-xl hover:opacity-90 transition-opacity font-medium disabled:opacity-50"
         >
-          <RefreshCw
-            className={`w-4 h-4 ${generating ? "animate-spin" : ""}`}
-          />
-          {generating ? "生成中..." : "生成今日任务"}
+          <RefreshCw className={`w-4 h-4 ${generating ? 'animate-spin' : ''}`} />
+          {generating ? '生成中...' : '生成今日任务'}
         </button>
       </div>
 
@@ -254,9 +244,7 @@ export default function FollowupTasks() {
         <div className="bg-red-50 border border-red-200 rounded-xl p-4">
           <div className="flex items-center gap-2 text-red-700 mb-2">
             <AlertCircle className="w-5 h-5" />
-            <span className="font-semibold">
-              有 {urgentTasks.length} 个紧急任务需要优先处理
-            </span>
+            <span className="font-semibold">有 {urgentTasks.length} 个紧急任务需要优先处理</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {urgentTasks.slice(0, 5).map((task) => (
@@ -264,8 +252,8 @@ export default function FollowupTasks() {
                 key={task.id}
                 className="px-3 py-1 bg-white rounded-full text-sm text-red-700 border border-red-200"
               >
-                {task.customer.name} -{" "}
-                {task.taskType === "anniversary"
+                {task.customer.name} -{' '}
+                {task.taskType === 'anniversary'
                   ? getAnniversaryTypeLabel(task.anniversaryType)
                   : `沉睡${task.daysInactive}天`}
               </span>
@@ -290,20 +278,18 @@ export default function FollowupTasks() {
             <div className="flex items-center gap-1">
               <span className="text-xs text-warm-brown/50">状态</span>
               {[
-                { value: "all", label: "全部" },
-                { value: "pending", label: "待处理" },
-                { value: "processing", label: "处理中" },
-                { value: "completed", label: "已完成" },
+                { value: 'all', label: '全部' },
+                { value: 'pending', label: '待处理' },
+                { value: 'processing', label: '处理中' },
+                { value: 'completed', label: '已完成' },
               ].map((option) => (
                 <button
                   key={option.value}
-                  onClick={() =>
-                    setFilterStatus(option.value as "all" | FollowupTaskStatus)
-                  }
+                  onClick={() => setFilterStatus(option.value as 'all' | FollowupTaskStatus)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                     filterStatus === option.value
-                      ? "bg-caramel text-white"
-                      : "bg-cream/50 text-warm-brown/60 hover:bg-cream"
+                      ? 'bg-caramel text-white'
+                      : 'bg-cream/50 text-warm-brown/60 hover:bg-cream'
                   }`}
                 >
                   {option.label}
@@ -314,19 +300,17 @@ export default function FollowupTasks() {
             <div className="flex items-center gap-1">
               <span className="text-xs text-warm-brown/50">类型</span>
               {[
-                { value: "all", label: "全部" },
-                { value: "anniversary", label: "纪念日" },
-                { value: "inactive", label: "久未到店" },
+                { value: 'all', label: '全部' },
+                { value: 'anniversary', label: '纪念日' },
+                { value: 'inactive', label: '久未到店' },
               ].map((option) => (
                 <button
                   key={option.value}
-                  onClick={() =>
-                    setFilterType(option.value as "all" | FollowupTaskType)
-                  }
+                  onClick={() => setFilterType(option.value as 'all' | FollowupTaskType)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                     filterType === option.value
-                      ? "bg-ink-green text-white"
-                      : "bg-cream/50 text-warm-brown/60 hover:bg-cream"
+                      ? 'bg-ink-green text-white'
+                      : 'bg-cream/50 text-warm-brown/60 hover:bg-cream'
                   }`}
                 >
                   {option.label}
@@ -337,22 +321,18 @@ export default function FollowupTasks() {
             <div className="flex items-center gap-1">
               <span className="text-xs text-warm-brown/50">紧急程度</span>
               {[
-                { value: "all", label: "全部" },
-                { value: 5, label: "紧急" },
-                { value: 4, label: "高" },
-                { value: 3, label: "中" },
+                { value: 'all', label: '全部' },
+                { value: 5, label: '紧急' },
+                { value: 4, label: '高' },
+                { value: 3, label: '中' },
               ].map((option) => (
                 <button
                   key={option.value}
-                  onClick={() =>
-                    setFilterUrgency(
-                      option.value as "all" | UrgencyLevel,
-                    )
-                  }
+                  onClick={() => setFilterUrgency(option.value as 'all' | UrgencyLevel)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                     filterUrgency === option.value
-                      ? "bg-vintage-red text-white"
-                      : "bg-cream/50 text-warm-brown/60 hover:bg-cream"
+                      ? 'bg-vintage-red text-white'
+                      : 'bg-cream/50 text-warm-brown/60 hover:bg-cream'
                   }`}
                 >
                   {option.label}
@@ -379,27 +359,23 @@ export default function FollowupTasks() {
                 <div
                   key={task.id}
                   className={`bg-cream/30 rounded-xl p-4 opacity-0 animate-fade-in-up transition-all hover:bg-cream/50 ${
-                    task.status === "completed" ? "opacity-70" : ""
+                    task.status === 'completed' ? 'opacity-70' : ''
                   }`}
                   style={{
-                    animationFillMode: "forwards",
+                    animationFillMode: 'forwards',
                     animationDelay: `${index * 0.03}s`,
                   }}
                 >
                   <div className="flex items-start gap-4">
                     <div className="flex flex-col items-center gap-1">
-                      <div
-                        className={`w-3 h-3 rounded-full ${getUrgencyDotColor(
-                          task.urgency,
-                        )}`}
-                      />
+                      <div className={`w-3 h-3 rounded-full ${getUrgencyDotColor(task.urgency)}`} />
                       <div className="w-px h-full bg-cream" />
                     </div>
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2 flex-wrap">
                         <div className="flex items-center gap-2">
-                          {task.taskType === "anniversary" ? (
+                          {task.taskType === 'anniversary' ? (
                             <Gift className="w-4 h-4 text-caramel" />
                           ) : (
                             <Moon className="w-4 h-4 text-ink-green" />
@@ -436,7 +412,7 @@ export default function FollowupTasks() {
                           {getTaskTypeLabel(task.taskType)}
                         </span>
 
-                        {task.taskType === "anniversary" && (
+                        {task.taskType === 'anniversary' && (
                           <span className="px-2 py-0.5 rounded text-xs bg-caramel/10 text-caramel">
                             {getAnniversaryTypeLabel(task.anniversaryType)}
                             {task.daysUntil !== undefined &&
@@ -445,7 +421,7 @@ export default function FollowupTasks() {
                           </span>
                         )}
 
-                        {task.taskType === "inactive" && (
+                        {task.taskType === 'inactive' && (
                           <span className="px-2 py-0.5 rounded text-xs bg-ink-green/10 text-ink-green">
                             沉睡 {task.daysInactive} 天
                           </span>
@@ -464,8 +440,8 @@ export default function FollowupTasks() {
                         {task.followup && (
                           <span className="flex items-center gap-1 text-green-600">
                             <CheckCircle className="w-3.5 h-3.5" />
-                            {getChannelLabel(task.followup.channel)}回访 ·{" "}
-                            {task.followup.hasAppointment && "已预约"}
+                            {getChannelLabel(task.followup.channel)}回访 ·{' '}
+                            {task.followup.hasAppointment && '已预约'}
                           </span>
                         )}
                       </div>
@@ -485,33 +461,32 @@ export default function FollowupTasks() {
                         </div>
                       )}
 
-                      {task.status !== "completed" &&
-                        task.status !== "cancelled" && (
-                          <div className="flex items-center gap-2 mt-3">
-                            {task.status === "pending" && (
-                              <button
-                                onClick={() => handleStartTask(task)}
-                                className="flex items-center gap-1 px-4 py-2 bg-blue-500/10 text-blue-600 rounded-lg hover:bg-blue-500/20 transition-colors text-sm font-medium"
-                              >
-                                <Zap className="w-4 h-4" />
-                                开始处理
-                              </button>
-                            )}
+                      {task.status !== 'completed' && task.status !== 'cancelled' && (
+                        <div className="flex items-center gap-2 mt-3">
+                          {task.status === 'pending' && (
                             <button
-                              onClick={() => handleOpenCompleteModal(task)}
-                              className="flex items-center gap-1 px-4 py-2 bg-gradient-to-r from-warm-brown to-caramel text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium"
+                              onClick={() => handleStartTask(task)}
+                              className="flex items-center gap-1 px-4 py-2 bg-blue-500/10 text-blue-600 rounded-lg hover:bg-blue-500/20 transition-colors text-sm font-medium"
                             >
-                              <CheckCircle className="w-4 h-4" />
-                              完成回访
+                              <Zap className="w-4 h-4" />
+                              开始处理
                             </button>
-                            <button
-                              onClick={() => handleCancelTask(task)}
-                              className="px-4 py-2 text-warm-brown/50 hover:text-warm-brown transition-colors text-sm"
-                            >
-                              取消任务
-                            </button>
-                          </div>
-                        )}
+                          )}
+                          <button
+                            onClick={() => handleOpenCompleteModal(task)}
+                            className="flex items-center gap-1 px-4 py-2 bg-gradient-to-r from-warm-brown to-caramel text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium"
+                          >
+                            <CheckCircle className="w-4 h-4" />
+                            完成回访
+                          </button>
+                          <button
+                            onClick={() => handleCancelTask(task)}
+                            className="px-4 py-2 text-warm-brown/50 hover:text-warm-brown transition-colors text-sm"
+                          >
+                            取消任务
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -541,12 +516,9 @@ export default function FollowupTasks() {
                     <PhoneCall className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg font-semibold">
-                      完成回访
-                    </h3>
+                    <h3 className="font-display text-lg font-semibold">完成回访</h3>
                     <p className="text-white/80 text-sm">
-                      {selectedTask.customer.name} ·{" "}
-                      {getTierLabel(selectedTask.customer.tier)}
+                      {selectedTask.customer.name} · {getTierLabel(selectedTask.customer.tier)}
                     </p>
                   </div>
                 </div>
@@ -558,10 +530,7 @@ export default function FollowupTasks() {
                 </button>
               </div>
 
-              <form
-                onSubmit={handleCompleteTask}
-                className="p-6 space-y-5"
-              >
+              <form onSubmit={handleCompleteTask} className="p-6 space-y-5">
                 <div className="flex items-center gap-3 p-3 bg-cream/30 rounded-xl">
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${getTierColor(
@@ -570,18 +539,14 @@ export default function FollowupTasks() {
                   >
                     {getTierLabel(selectedTask.customer.tier)}
                   </span>
-                  <span className="text-warm-brown/70">
-                    {selectedTask.customer.phone}
-                  </span>
+                  <span className="text-warm-brown/70">{selectedTask.customer.phone}</span>
                   <span className="text-warm-brown/70">
                     {getTaskTypeLabel(selectedTask.taskType)}
                   </span>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-warm-brown mb-2">
-                    回访方式
-                  </label>
+                  <label className="block text-sm font-medium text-warm-brown mb-2">回访方式</label>
                   <div className="flex gap-3">
                     {channelOptions.map((option) => (
                       <button
@@ -590,13 +555,13 @@ export default function FollowupTasks() {
                         onClick={() =>
                           setCompleteForm({
                             ...completeForm,
-                            channel: option.value as "phone" | "wechat" | "visit",
+                            channel: option.value as 'phone' | 'wechat' | 'visit',
                           })
                         }
                         className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 transition-all ${
                           completeForm.channel === option.value
-                            ? "border-caramel bg-caramel/10 text-caramel"
-                            : "border-cream hover:border-caramel/50 text-warm-brown/60"
+                            ? 'border-caramel bg-caramel/10 text-caramel'
+                            : 'border-cream hover:border-caramel/50 text-warm-brown/60'
                         }`}
                       >
                         <option.icon className="w-4 h-4" />
@@ -607,9 +572,7 @@ export default function FollowupTasks() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-warm-brown mb-2">
-                    沟通内容
-                  </label>
+                  <label className="block text-sm font-medium text-warm-brown mb-2">沟通内容</label>
                   <textarea
                     value={completeForm.content}
                     onChange={(e) =>
@@ -626,9 +589,7 @@ export default function FollowupTasks() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-warm-brown mb-2">
-                    客户反馈
-                  </label>
+                  <label className="block text-sm font-medium text-warm-brown mb-2">客户反馈</label>
                   <textarea
                     value={completeForm.feedback}
                     onChange={(e) =>
@@ -694,7 +655,7 @@ export default function FollowupTasks() {
                     disabled={submitting || !completeForm.content}
                     className="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-warm-brown to-caramel text-white hover:opacity-90 transition-opacity font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {submitting ? "保存中..." : "完成任务"}
+                    {submitting ? '保存中...' : '完成任务'}
                   </button>
                 </div>
               </form>

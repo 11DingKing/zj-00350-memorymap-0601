@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+.data
+data
+*.db
+*.db-shm
+*.db-wal
+package-lock.json

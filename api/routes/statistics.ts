@@ -1,11 +1,11 @@
-import { Router, Request, Response } from "express";
-import { db } from "../db";
+import { Router, Request, Response } from 'express';
+import { db } from '../db';
 
 const router = Router();
 
-router.get("/overview", (req: Request, res: Response) => {
-  const today = new Date().toISOString().split("T")[0];
-  const monthStart = today.substring(0, 7) + "-01";
+router.get('/overview', (req: Request, res: Response) => {
+  const today = new Date().toISOString().split('T')[0];
+  const monthStart = today.substring(0, 7) + '-01';
 
   const loyalCount = db
     .prepare("SELECT COUNT(*) as count FROM customers WHERE tier = 'loyal'")
@@ -63,9 +63,7 @@ router.get("/overview", (req: Request, res: Response) => {
 
   const todayCompletionRate =
     todayTaskStats.total_tasks > 0
-      ? Math.round(
-          (todayTaskStats.completed_tasks / todayTaskStats.total_tasks) * 100,
-        )
+      ? Math.round((todayTaskStats.completed_tasks / todayTaskStats.total_tasks) * 100)
       : 0;
 
   res.json({
@@ -80,11 +78,11 @@ router.get("/overview", (req: Request, res: Response) => {
   });
 });
 
-router.get("/tier-breakdown", (req: Request, res: Response) => {
-  const tiers = ["loyal", "regular", "new"];
+router.get('/tier-breakdown', (req: Request, res: Response) => {
+  const tiers = ['loyal', 'regular', 'new'];
   const totalRow = db
     .prepare(
-      "SELECT COUNT(*) as total, COALESCE(SUM(total_spent), 0) as total_spent FROM customers",
+      'SELECT COUNT(*) as total, COALESCE(SUM(total_spent), 0) as total_spent FROM customers',
     )
     .get() as { total: number; total_spent: number };
 
@@ -102,8 +100,7 @@ router.get("/tier-breakdown", (req: Request, res: Response) => {
     return {
       tier,
       count: row.count,
-      percentage:
-        totalRow.total > 0 ? Math.round((row.count / totalRow.total) * 100) : 0,
+      percentage: totalRow.total > 0 ? Math.round((row.count / totalRow.total) * 100) : 0,
       totalSpent: row.total_spent,
     };
   });
@@ -111,7 +108,7 @@ router.get("/tier-breakdown", (req: Request, res: Response) => {
   res.json(result);
 });
 
-router.get("/monthly", (req: Request, res: Response) => {
+router.get('/monthly', (req: Request, res: Response) => {
   const months: string[] = [];
   const now = new Date();
   for (let i = 5; i >= 0; i--) {
@@ -120,12 +117,8 @@ router.get("/monthly", (req: Request, res: Response) => {
   }
 
   const result = months.map((month) => {
-    const monthStart = month + "-01";
-    const nextMonth = new Date(
-      parseInt(month.split("-")[0]),
-      parseInt(month.split("-")[1]),
-      1,
-    )
+    const monthStart = month + '-01';
+    const nextMonth = new Date(parseInt(month.split('-')[0]), parseInt(month.split('-')[1]), 1)
       .toISOString()
       .substring(0, 10);
 
@@ -173,17 +166,12 @@ router.get("/monthly", (req: Request, res: Response) => {
 
     const conversionRate =
       followupStats.followup_count > 0
-        ? Math.round(
-            (followupStats.appointment_count / followupStats.followup_count) *
-              100,
-          )
+        ? Math.round((followupStats.appointment_count / followupStats.followup_count) * 100)
         : 0;
 
     const repeatCustomerRate =
       totalCustomerCount.count > 0
-        ? Math.round(
-            (repeatCustomerCount.count / totalCustomerCount.count) * 100,
-          )
+        ? Math.round((repeatCustomerCount.count / totalCustomerCount.count) * 100)
         : 0;
 
     return {

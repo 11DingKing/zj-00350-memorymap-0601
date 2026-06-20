@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: memorymap-app
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+    volumes:
+      - memorymap-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  memorymap-data:

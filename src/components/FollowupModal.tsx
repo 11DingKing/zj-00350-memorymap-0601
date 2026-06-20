@@ -92,10 +92,7 @@ export default function FollowupModal({
               </p>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            className="p-2 hover:bg-white/20 rounded-lg transition-colors"
-          >
+          <button onClick={onClose} className="p-2 hover:bg-white/20 rounded-lg transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -104,7 +101,7 @@ export default function FollowupModal({
           <div className="flex items-center gap-3 p-3 bg-cream/30 rounded-xl">
             <span
               className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${getTierColor(
-                customer.tier
+                customer.tier,
               )}`}
             >
               {getTierLabel(customer.tier)}
@@ -113,9 +110,7 @@ export default function FollowupModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-warm-brown mb-2">
-              回访方式
-            </label>
+            <label className="block text-sm font-medium text-warm-brown mb-2">回访方式</label>
             <div className="flex gap-3">
               {channelOptions.map((option) => (
                 <button
@@ -124,7 +119,7 @@ export default function FollowupModal({
                   onClick={() =>
                     setFormData({
                       ...formData,
-                      channel: option.value as any,
+                      channel: option.value as 'phone' | 'wechat' | 'visit',
                     })
                   }
                   className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 transition-all ${
@@ -141,14 +136,10 @@ export default function FollowupModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-warm-brown mb-2">
-              沟通内容
-            </label>
+            <label className="block text-sm font-medium text-warm-brown mb-2">沟通内容</label>
             <textarea
               value={formData.content}
-              onChange={(e) =>
-                setFormData({ ...formData, content: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, content: e.target.value })}
               placeholder="记录与客户的沟通内容..."
               rows={4}
               className="w-full px-4 py-3 rounded-xl border-2 border-cream focus:border-caramel focus:outline-none resize-none transition-colors text-warm-brown placeholder:text-warm-brown/30"
@@ -157,14 +148,10 @@ export default function FollowupModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-warm-brown mb-2">
-              客户反馈
-            </label>
+            <label className="block text-sm font-medium text-warm-brown mb-2">客户反馈</label>
             <textarea
               value={formData.feedback}
-              onChange={(e) =>
-                setFormData({ ...formData, feedback: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, feedback: e.target.value })}
               placeholder="客户的意见或建议（选填）"
               rows={2}
               className="w-full px-4 py-3 rounded-xl border-2 border-cream focus:border-caramel focus:outline-none resize-none transition-colors text-warm-brown placeholder:text-warm-brown/30"
@@ -197,9 +184,7 @@ export default function FollowupModal({
               <input
                 type="date"
                 value={formData.appointmentDate}
-                onChange={(e) =>
-                  setFormData({ ...formData, appointmentDate: e.target.value })
-                }
+                onChange={(e) => setFormData({ ...formData, appointmentDate: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl border-2 border-cream focus:border-caramel focus:outline-none transition-colors text-warm-brown"
                 required={formData.hasAppointment}
               />

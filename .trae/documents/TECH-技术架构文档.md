@@ -10,20 +10,20 @@ graph TD
         E["Axios HTTP 客户端"]
         F["Recharts 图表库"]
     end
-    
+
     subgraph "后端层"
         G["Node.js + Express 4"]
         H["TypeScript"]
         I["RESTful API 接口"]
         J["CORS 跨域处理"]
     end
-    
+
     subgraph "数据层"
         K["SQLite 数据库"]
         L["better-sqlite3 驱动"]
         M["数据库初始化脚本"]
     end
-    
+
     A --> E
     E --> I
     I --> J
@@ -44,6 +44,7 @@ graph TD
 - **初始化工具**：Vite 脚手架初始化前端项目，手动搭建后端 Express 项目
 
 **技术选型理由**：
+
 - SQLite 无需单独安装数据库服务，单文件存储，适合中小规模影楼使用
 - 前后端分离架构，前端负责界面交互，后端负责业务逻辑和数据持久化
 - TypeScript 全栈使用，保证类型安全，减少运行时错误
@@ -98,31 +99,31 @@ zj-00350-memorymap/
 
 ### 前端路由
 
-| 路由路径 | 页面 | 说明 |
-|----------|------|------|
-| `/` | 工作台 | 数据概览、待回访列表、老主顾 Spotlight |
-| `/customers` | 客户档案库 | 客户列表、高级筛选 |
-| `/customers/:id` | 客户详情 | 档案信息、拍摄时间轴、家族图谱、回访记录 |
-| `/followups` | 回访管理 | 待回访池、回访历史 |
-| `/statistics` | 数据统计 | 客户分档、月度报表 |
+| 路由路径         | 页面       | 说明                                     |
+| ---------------- | ---------- | ---------------------------------------- |
+| `/`              | 工作台     | 数据概览、待回访列表、老主顾 Spotlight   |
+| `/customers`     | 客户档案库 | 客户列表、高级筛选                       |
+| `/customers/:id` | 客户详情   | 档案信息、拍摄时间轴、家族图谱、回访记录 |
+| `/followups`     | 回访管理   | 待回访池、回访历史                       |
+| `/statistics`    | 数据统计   | 客户分档、月度报表                       |
 
 ### 后端 API 路由
 
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| GET | `/api/customers` | 获取客户列表（支持筛选） |
-| GET | `/api/customers/:id` | 获取客户详情 |
-| POST | `/api/customers` | 新增客户 |
-| PUT | `/api/customers/:id` | 更新客户信息 |
-| GET | `/api/customers/:id/photoshoots` | 获取客户拍摄记录 |
-| POST | `/api/photoshoots` | 新增拍摄记录 |
-| GET | `/api/followups/pending` | 获取待回访客户列表 |
-| GET | `/api/followups` | 获取回访历史 |
-| POST | `/api/followups` | 新增回访记录 |
-| GET | `/api/statistics/overview` | 获取首页统计概览 |
-| GET | `/api/statistics/tier-breakdown` | 获取客户分档统计 |
-| GET | `/api/statistics/monthly` | 获取月度统计数据 |
-| GET | `/api/customers/:id/family` | 获取客户家族关系 |
+| 方法 | 路径                             | 说明                     |
+| ---- | -------------------------------- | ------------------------ |
+| GET  | `/api/customers`                 | 获取客户列表（支持筛选） |
+| GET  | `/api/customers/:id`             | 获取客户详情             |
+| POST | `/api/customers`                 | 新增客户                 |
+| PUT  | `/api/customers/:id`             | 更新客户信息             |
+| GET  | `/api/customers/:id/photoshoots` | 获取客户拍摄记录         |
+| POST | `/api/photoshoots`               | 新增拍摄记录             |
+| GET  | `/api/followups/pending`         | 获取待回访客户列表       |
+| GET  | `/api/followups`                 | 获取回访历史             |
+| POST | `/api/followups`                 | 新增回访记录             |
+| GET  | `/api/statistics/overview`       | 获取首页统计概览         |
+| GET  | `/api/statistics/tier-breakdown` | 获取客户分档统计         |
+| GET  | `/api/statistics/monthly`        | 获取月度统计数据         |
+| GET  | `/api/customers/:id/family`      | 获取客户家族关系         |
 
 ## 5. API 定义
 
@@ -220,7 +221,7 @@ erDiagram
     CUSTOMER ||--o{ PHOTOSHOOT : has
     CUSTOMER ||--o{ FOLLOWUP : has
     CUSTOMER }o--o| FAMILY : belongs_to
-    
+
     CUSTOMER {
         INTEGER id PK
         TEXT name
@@ -237,7 +238,7 @@ erDiagram
         TEXT created_at
         TEXT updated_at
     }
-    
+
     PHOTOSHOOT {
         INTEGER id PK
         INTEGER customer_id FK
@@ -250,7 +251,7 @@ erDiagram
         TEXT thumbnail_url
         TEXT created_at
     }
-    
+
     FOLLOWUP {
         INTEGER id PK
         INTEGER customer_id FK
@@ -263,7 +264,7 @@ erDiagram
         TEXT appointment_date
         TEXT created_at
     }
-    
+
     FAMILY {
         TEXT id PK
         TEXT family_name
@@ -346,11 +347,11 @@ CREATE TABLE IF NOT EXISTS families (
 // 客户分档逻辑
 function calculateCustomerTier(visits: number, spent: number): CustomerTier {
   if (visits >= 5 || spent >= 20000) {
-    return 'loyal';    // 铁杆客户
+    return 'loyal'; // 铁杆客户
   } else if (visits >= 2 || spent >= 5000) {
-    return 'regular';  // 熟客
+    return 'regular'; // 熟客
   } else {
-    return 'new';      // 新客
+    return 'new'; // 新客
   }
 }
 ```
@@ -361,28 +362,28 @@ function calculateCustomerTier(visits: number, spent: number): CustomerTier {
 graph TD
     A["HTTP 请求"] --> B["CORS 中间件"]
     B --> C["Express 路由"]
-    
+
     subgraph "路由层"
         C --> D["/api/customers"]
         C --> E["/api/photoshoots"]
         C --> F["/api/followups"]
         C --> G["/api/statistics"]
     end
-    
+
     subgraph "服务层"
         D --> H["CustomerService"]
         E --> I["PhotoshootService"]
         F --> J["FollowupService"]
         G --> K["StatisticsService"]
     end
-    
+
     subgraph "数据访问层"
         H --> L["Database (SQLite)"]
         I --> L
         J --> L
         K --> L
     end
-    
+
     L --> M["数据文件 (memorymap.db)"]
 ```
 
@@ -392,9 +393,7 @@ graph TD
 
 1. **王家**（三代同堂）：
    - 王建国 & 李秀兰：1998年结婚照 → 2002年儿子百天照 → 2010年全家福 → 2015年儿子婚纱照 → 2018年孙子百天照 → 2023年金婚纪念照
-   
 2. **李家**：
    - 李明 & 张芳：2005年结婚照 → 2008年女儿百天照 → 2013年全家福 → 2018年女儿10岁生日照 → 2023年全家福
-   
 3. **陈家**：
    - 陈强 & 刘梅：2000年结婚照 → 2003年双胞胎百天照 → 2010年全家福 → 2015年双胞胎12岁生日照 → 2020年全家福 → 2025年银婚纪念照

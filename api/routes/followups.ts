@@ -1,14 +1,14 @@
-import { Router, Request, Response } from "express";
-import { db } from "../db";
-import { rowToCustomer, rowToFollowup } from "../db/init";
+import { Router, Request, Response } from 'express';
+import { db } from '../db';
+import { rowToCustomer, rowToFollowup } from '../db/init';
 
 const router = Router();
 
-router.get("/stats", (req: Request, res: Response) => {
+router.get('/stats', (req: Request, res: Response) => {
   const anniversaryDays = Number(req.query.anniversaryDays || 30);
   const inactiveDays = Number(req.query.inactiveDays || 365);
-  const today = new Date().toISOString().split("T")[0];
-  const monthStart = today.substring(0, 7) + "-01";
+  const today = new Date().toISOString().split('T')[0];
+  const monthStart = today.substring(0, 7) + '-01';
 
   const pendingCount = db
     .prepare(
@@ -36,9 +36,9 @@ router.get("/stats", (req: Request, res: Response) => {
     )
     .get(anniversaryDays, anniversaryDays, inactiveDays) as { count: number };
 
-  const totalFollowups = db
-    .prepare("SELECT COUNT(*) as count FROM followups")
-    .get() as { count: number };
+  const totalFollowups = db.prepare('SELECT COUNT(*) as count FROM followups').get() as {
+    count: number;
+  };
 
   const monthFollowups = db
     .prepare(
@@ -57,7 +57,7 @@ router.get("/stats", (req: Request, res: Response) => {
   });
 });
 
-router.get("/pending", (req: Request, res: Response) => {
+router.get('/pending', (req: Request, res: Response) => {
   const anniversaryDays = Number(req.query.anniversaryDays || 30);
   const inactiveDays = Number(req.query.inactiveDays || 365);
 
@@ -135,38 +135,38 @@ router.get("/pending", (req: Request, res: Response) => {
     )
     .all(inactiveDays);
 
-  const anniversaryResult = anniversaryCustomers.map((row: any) => ({
+  const anniversaryResult = anniversaryCustomers.map((row: Record<string, unknown>) => ({
     ...rowToCustomer(row),
-    followupReason: "anniversary" as const,
+    followupReason: 'anniversary' as const,
     anniversaryType: row.anniversary_type,
-    daysUntil: Math.round(row.days_until),
+    daysUntil: Math.round(Number(row.days_until)),
   }));
 
-  const inactiveResult = inactiveCustomers.map((row: any) => ({
+  const inactiveResult = inactiveCustomers.map((row: Record<string, unknown>) => ({
     ...rowToCustomer(row),
-    followupReason: "inactive" as const,
-    daysInactive: Math.round(row.days_inactive),
+    followupReason: 'inactive' as const,
+    daysInactive: Math.round(Number(row.days_inactive)),
   }));
 
   res.json([...anniversaryResult, ...inactiveResult]);
 });
 
-router.get("/", (req: Request, res: Response) => {
+router.get('/', (req: Request, res: Response) => {
   const { customerId } = req.query;
-  let sql = "SELECT * FROM followups";
-  const params: any[] = [];
+  let sql = 'SELECT * FROM followups';
+  const params: unknown[] = [];
 
   if (customerId) {
-    sql += " WHERE customer_id = ?";
+    sql += ' WHERE customer_id = ?';
     params.push(customerId);
   }
-  sql += " ORDER BY followup_date DESC";
+  sql += ' ORDER BY followup_date DESC';
 
   const rows = db.prepare(sql).all(params);
   res.json(rows.map(rowToFollowup));
 });
 
-router.post("/", (req: Request, res: Response) => {
+router.post('/', (req: Request, res: Response) => {
   const {
     customerId,
     followupDate,
@@ -196,18 +196,14 @@ router.post("/", (req: Request, res: Response) => {
       appointmentDate || null,
     );
 
-  const row = db
-    .prepare("SELECT * FROM followups WHERE id = ?")
-    .get(result.lastInsertRowid);
+  const row = db.prepare('SELECT * FROM followups WHERE id = ?').get(result.lastInsertRowid);
   res.status(201).json(rowToFollowup(row));
 });
 
-router.get("/:id", (req: Request, res: Response) => {
-  const row = db
-    .prepare("SELECT * FROM followups WHERE id = ?")
-    .get(req.params.id);
+router.get('/:id', (req: Request, res: Response) => {
+  const row = db.prepare('SELECT * FROM followups WHERE id = ?').get(req.params.id);
   if (!row) {
-    return res.status(404).json({ error: "回访记录不存在" });
+    return res.status(404).json({ error: '回访记录不存在' });
   }
   res.json(rowToFollowup(row));
 });

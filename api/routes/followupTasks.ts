@@ -131,7 +131,9 @@ router.get('/stats', (req: Request, res: Response) => {
   const { date } = req.query;
   const targetDate = date ? String(date) : new Date().toISOString().split('T')[0];
 
-  const taskStats = db.prepare(`
+  const taskStats = db
+    .prepare(
+      `
     SELECT
       COUNT(*) as total_tasks,
       SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending_tasks,
@@ -140,7 +142,9 @@ router.get('/stats', (req: Request, res: Response) => {
       SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) as cancelled_tasks
     FROM followup_tasks
     WHERE task_date = ?
-  `).get(targetDate) as {
+  `,
+    )
+    .get(targetDate) as {
     total_tasks: number;
     pending_tasks: number;
     processing_tasks: number;
@@ -148,14 +152,18 @@ router.get('/stats', (req: Request, res: Response) => {
     cancelled_tasks: number;
   };
 
-  const conversionStats = db.prepare(`
+  const conversionStats = db
+    .prepare(
+      `
     SELECT
       COUNT(DISTINCT ft.id) as completed_with_followup,
       COALESCE(SUM(f.has_appointment), 0) as conversion_count
     FROM followup_tasks ft
     LEFT JOIN followups f ON ft.followup_id = f.id
     WHERE ft.task_date = ? AND ft.status = 'completed'
-  `).get(targetDate) as {
+  `,
+    )
+    .get(targetDate) as {
     completed_with_followup: number;
     conversion_count: number;
   };
@@ -231,11 +239,15 @@ router.put('/:id/status', (req: Request, res: Response) => {
     return res.status(400).json({ error: '无效的任务状态' });
   }
 
-  const result = db.prepare(`
+  const result = db
+    .prepare(
+      `
     UPDATE followup_tasks
     SET status = ?, updated_at = CURRENT_TIMESTAMP
     WHERE id = ?
-  `).run(status, req.params.id);
+  `,
+    )
+    .run(status, req.params.id);
 
   if (result.changes === 0) {
     return res.status(404).json({ error: '回访任务不存在' });
@@ -277,11 +289,13 @@ router.post('/:id/complete', (req: Request, res: Response) => {
     appointmentDate || null,
   );
 
-  db.prepare(`
+  db.prepare(
+    `
     UPDATE followup_tasks
     SET status = 'completed', followup_id = ?, updated_at = CURRENT_TIMESTAMP
     WHERE id = ?
-  `).run(followupResult.lastInsertRowid, taskId);
+  `,
+  ).run(followupResult.lastInsertRowid, taskId);
 
   const sql = `
     SELECT ft.*, c.*,

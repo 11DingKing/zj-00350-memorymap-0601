@@ -1,4 +1,4 @@
-import { db } from "./index";
+import { db } from './index';
 
 export function initDatabase(): void {
   db.exec(`
@@ -88,7 +88,10 @@ export function initDatabase(): void {
   `);
 }
 
-export function rowToCustomer(row: any) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type DbRow = Record<string, any>;
+
+export function rowToCustomer(row: DbRow) {
   return {
     id: row.id,
     name: row.name,
@@ -107,7 +110,7 @@ export function rowToCustomer(row: any) {
   };
 }
 
-export function rowToPhotoshoot(row: any) {
+export function rowToPhotoshoot(row: DbRow) {
   return {
     id: row.id,
     customerId: row.customer_id,
@@ -122,7 +125,7 @@ export function rowToPhotoshoot(row: any) {
   };
 }
 
-export function rowToFollowup(row: any) {
+export function rowToFollowup(row: DbRow) {
   return {
     id: row.id,
     customerId: row.customer_id,
@@ -137,7 +140,7 @@ export function rowToFollowup(row: any) {
   };
 }
 
-export function rowToFollowupTask(row: any) {
+export function rowToFollowupTask(row: DbRow) {
   return {
     id: row.id,
     customerId: row.customer_id,

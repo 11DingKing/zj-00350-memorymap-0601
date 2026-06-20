@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   Phone,
@@ -29,7 +29,6 @@ import {
 export default function CustomerDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [photoshoots, setPhotoshoots] = useState<Photoshoot[]>([]);
@@ -109,9 +108,7 @@ export default function CustomerDetail() {
           <h1 className="font-display text-3xl font-bold text-warm-brown">
             {customer.name} 的档案
           </h1>
-          <p className="text-warm-brown/60">
-            {customer.familyRole && customer.familyRole}
-          </p>
+          <p className="text-warm-brown/60">{customer.familyRole && customer.familyRole}</p>
         </div>
       </div>
 
@@ -130,7 +127,7 @@ export default function CustomerDetail() {
                     </h2>
                     <span
                       className={`px-3 py-1 rounded-full text-sm font-medium ${getTierColor(
-                        customer.tier
+                        customer.tier,
                       )}`}
                     >
                       {getTierLabel(customer.tier)}
@@ -181,7 +178,9 @@ export default function CustomerDetail() {
               <div className="bg-cream/40 rounded-xl p-4 text-center">
                 <p className="text-warm-brown/50 text-sm mb-1">会员时长</p>
                 <p className="font-display text-lg font-semibold text-warm-brown">
-                  {customer.createdAt ? `${new Date().getFullYear() - new Date(customer.createdAt).getFullYear()} 年` : '-'}
+                  {customer.createdAt
+                    ? `${new Date().getFullYear() - new Date(customer.createdAt).getFullYear()} 年`
+                    : '-'}
                 </p>
               </div>
             </div>
@@ -224,9 +223,7 @@ export default function CustomerDetail() {
             </div>
 
             <div className="p-6">
-              {activeTab === 'photoshoots' && (
-                <Timeline photoshoots={photoshoots} />
-              )}
+              {activeTab === 'photoshoots' && <Timeline photoshoots={photoshoots} />}
 
               {activeTab === 'followups' && (
                 <div className="space-y-4">
@@ -287,14 +284,14 @@ export default function CustomerDetail() {
                     </h3>
                   )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {family.members.map((member, index) => (
+                    {family.members.map((member, idx) => (
                       <div
                         key={member.customerId}
                         onClick={() => navigate(`/customers/${member.customerId}`)}
                         className="bg-cream/30 rounded-xl p-4 cursor-pointer hover:bg-cream/50 transition-colors opacity-0 animate-fade-in-up"
                         style={{
                           animationFillMode: 'forwards',
-                          animationDelay: `${index * 0.1}s`,
+                          animationDelay: `${idx * 0.1}s`,
                         }}
                       >
                         <div className="flex items-center gap-3">
@@ -303,19 +300,18 @@ export default function CustomerDetail() {
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2">
-                              <h4 className="font-semibold text-warm-brown">
-                                {member.name}
-                              </h4>
+                              <h4 className="font-semibold text-warm-brown">{member.name}</h4>
                               <span
                                 className={`px-2 py-0.5 rounded text-xs font-medium ${getTierColor(
-                                  member.tier
+                                  member.tier,
                                 )}`}
                               >
                                 {getTierLabel(member.tier)}
                               </span>
                             </div>
                             <p className="text-sm text-warm-brown/60">
-                              {member.relationship} · {member.totalVisits} 次到店 · {formatCurrency(member.totalSpent)}
+                              {member.relationship} · {member.totalVisits} 次到店 ·{' '}
+                              {formatCurrency(member.totalSpent)}
                             </p>
                           </div>
                         </div>
@@ -349,7 +345,9 @@ export default function CustomerDetail() {
                     </div>
                   </div>
                   {weddingDaysLeft !== null && (
-                    <span className={`text-sm font-medium ${weddingDaysLeft <= 7 ? 'text-vintage-red' : 'text-warm-brown/60'}`}>
+                    <span
+                      className={`text-sm font-medium ${weddingDaysLeft <= 7 ? 'text-vintage-red' : 'text-warm-brown/60'}`}
+                    >
                       {weddingDaysLeft === 0 ? '今天' : `${weddingDaysLeft}天后`}
                     </span>
                   )}
@@ -363,22 +361,20 @@ export default function CustomerDetail() {
                     </div>
                     <div>
                       <p className="font-medium text-warm-brown">生日</p>
-                      <p className="text-sm text-warm-brown/60">
-                        {formatDate(customer.birthday)}
-                      </p>
+                      <p className="text-sm text-warm-brown/60">{formatDate(customer.birthday)}</p>
                     </div>
                   </div>
                   {birthdayDaysLeft !== null && (
-                    <span className={`text-sm font-medium ${birthdayDaysLeft <= 7 ? 'text-caramel' : 'text-warm-brown/60'}`}>
+                    <span
+                      className={`text-sm font-medium ${birthdayDaysLeft <= 7 ? 'text-caramel' : 'text-warm-brown/60'}`}
+                    >
                       {birthdayDaysLeft === 0 ? '今天' : `${birthdayDaysLeft}天后`}
                     </span>
                   )}
                 </div>
               )}
               {!customer.weddingAnniversary && !customer.birthday && (
-                <p className="text-center text-warm-brown/50 py-4">
-                  暂无纪念日记录
-                </p>
+                <p className="text-center text-warm-brown/50 py-4">暂无纪念日记录</p>
               )}
             </div>
           </div>
@@ -389,7 +385,7 @@ export default function CustomerDetail() {
               近期活动
             </h3>
             <div className="space-y-3">
-              {photoshoots.slice(0, 3).map((shoot, index) => (
+              {photoshoots.slice(0, 3).map((shoot) => (
                 <div
                   key={shoot.id}
                   className="flex items-center gap-3 p-2 rounded-lg hover:bg-cream/30 transition-colors"
@@ -406,9 +402,7 @@ export default function CustomerDetail() {
                     <p className="font-medium text-warm-brown text-sm truncate">
                       {shoot.shootType}
                     </p>
-                    <p className="text-xs text-warm-brown/50">
-                      {formatDateShort(shoot.shootDate)}
-                    </p>
+                    <p className="text-xs text-warm-brown/50">{formatDateShort(shoot.shootDate)}</p>
                   </div>
                   <span className="text-caramel font-medium text-sm">
                     {formatCurrency(shoot.amount)}
@@ -416,9 +410,7 @@ export default function CustomerDetail() {
                 </div>
               ))}
               {photoshoots.length === 0 && (
-                <p className="text-center text-warm-brown/50 py-4 text-sm">
-                  暂无拍摄记录
-                </p>
+                <p className="text-center text-warm-brown/50 py-4 text-sm">暂无拍摄记录</p>
               )}
             </div>
           </div>

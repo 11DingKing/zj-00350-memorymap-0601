@@ -14,7 +14,9 @@ export default function Dashboard() {
   const [topCustomers, setTopCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCustomer, setSelectedCustomer] = useState<{
-    customer: Customer; type: 'anniversary' | 'inactive' | 'other' } | null>(null);
+    customer: Customer;
+    type: 'anniversary' | 'inactive' | 'other';
+  } | null>(null);
 
   useEffect(() => {
     loadData();
@@ -52,22 +54,18 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
-      <div>
-        <h1 className="font-display text-3xl font-bold text-warm-brown">
-          工作台
-        </h1>
-        <p className="text-warm-brown/60 mt-1">
-          今天也要用心维护每一位老主顾
-        </p>
+        <div>
+          <h1 className="font-display text-3xl font-bold text-warm-brown">工作台</h1>
+          <p className="text-warm-brown/60 mt-1">今天也要用心维护每一位老主顾</p>
+        </div>
+        <button
+          onClick={() => navigate('/followups')}
+          className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-warm-brown to-caramel text-white rounded-xl hover:opacity-90 transition-opacity font-medium"
+        >
+          <PhoneCall className="w-4 h-4" />
+          查看全部回访
+        </button>
       </div>
-      <button
-        onClick={() => navigate('/followups')}
-        className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-warm-brown to-caramel text-white rounded-xl hover:opacity-90 transition-opacity font-medium"
-      >
-        <PhoneCall className="w-4 h-4" />
-        查看全部回访
-      </button>
-    </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         <StatsCard
@@ -107,9 +105,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-xl font-semibold text-warm-brown">
-              今日待回访
-            </h2>
+            <h2 className="font-display text-xl font-semibold text-warm-brown">今日待回访</h2>
             <button
               onClick={() => navigate('/followups')}
               className="flex items-center gap-1 text-sm text-caramel hover:text-warm-brown transition-colors"
@@ -121,8 +117,8 @@ export default function Dashboard() {
           <div className="space-y-3">
             {pendingFollowups.length === 0 ? (
               <div className="photo-paper rounded-xl p-8 text-center text-warm-brown/50">
-              <Calendar className="w-10 h-10 mx-auto mb-2 opacity-30" />
-              <p>今日暂无待回访客户</p>
+                <Calendar className="w-10 h-10 mx-auto mb-2 opacity-30" />
+                <p>今日暂无待回访客户</p>
               </div>
             ) : (
               pendingFollowups.map((customer, index) => (
@@ -133,10 +129,7 @@ export default function Dashboard() {
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex-1">
-                      <CustomerCard
-                        customer={customer}
-                        showFollowupInfo
-                      />
+                      <CustomerCard customer={customer} showFollowupInfo />
                     </div>
                     <button
                       onClick={(e) => {
@@ -160,47 +153,45 @@ export default function Dashboard() {
         <div>
           <div className="flex items-center gap-2 mb-4">
             <Sparkles className="w-5 h-5 text-old-gold" />
-            <h2 className="font-display text-xl font-semibold text-warm-brown">
-              老主顾 Spotlight
-            </h2>
+            <h2 className="font-display text-xl font-semibold text-warm-brown">老主顾 Spotlight</h2>
           </div>
           <div className="space-y-3">
             {topCustomers.map((customer, index) => (
               <div
-              key={customer.id}
-              onClick={() => navigate(`/customers/${customer.id}`)}
-              className="photo-paper rounded-xl p-4 shadow-card hover:shadow-card-hover transition-all cursor-pointer"
-              style={{
-                animationDelay: `${index * 0.1}s`,
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-old-gold to-caramel flex items-center justify-center text-white font-display font-bold text-lg">
-                  {customer.name.charAt(0)}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-display font-semibold text-warm-brown">
-                      {customer.name}
-                    </h3>
-                    <span className="px-2 py-0.5 rounded text-xs bg-vintage-red/10 text-vintage-red font-medium">
-                      铁杆
-                    </span>
+                key={customer.id}
+                onClick={() => navigate(`/customers/${customer.id}`)}
+                className="photo-paper rounded-xl p-4 shadow-card hover:shadow-card-hover transition-all cursor-pointer"
+                style={{
+                  animationDelay: `${index * 0.1}s`,
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-old-gold to-caramel flex items-center justify-center text-white font-display font-bold text-lg">
+                    {customer.name.charAt(0)}
                   </div>
-                  <p className="text-sm text-warm-brown/60">
-                    到店 {customer.totalVisits} 次 · 累计{' '}
-                    {customer.totalSpent.toLocaleString()} 元
-                  </p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-display font-semibold text-warm-brown">
+                        {customer.name}
+                      </h3>
+                      <span className="px-2 py-0.5 rounded text-xs bg-vintage-red/10 text-vintage-red font-medium">
+                        铁杆
+                      </span>
+                    </div>
+                    <p className="text-sm text-warm-brown/60">
+                      到店 {customer.totalVisits} 次 · 累计 {customer.totalSpent.toLocaleString()}{' '}
+                      元
+                    </p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-warm-brown/30" />
                 </div>
-                <ChevronRight className="w-4 h-4 text-warm-brown/30" />
+                {customer.lastVisitDate && (
+                  <p className="text-xs text-warm-brown/50 mt-2">
+                    最近到店：{new Date(customer.lastVisitDate).toLocaleDateString('zh-CN')}
+                  </p>
+                )}
               </div>
-              {customer.lastVisitDate && (
-                <p className="text-xs text-warm-brown/50 mt-2">
-                  最近到店：{new Date(customer.lastVisitDate).toLocaleDateString('zh-CN')}
-                </p>
-              )}
-            </div>
-          ))}
+            ))}
           </div>
         </div>
       </div>

@@ -1,11 +1,11 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Layout from "./components/Layout";
-import Dashboard from "./pages/Dashboard";
-import CustomerList from "./pages/CustomerList";
-import CustomerDetail from "./pages/CustomerDetail";
-import FollowupList from "./pages/FollowupList";
-import FollowupTasks from "./pages/FollowupTasks";
-import Statistics from "./pages/Statistics";
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import Dashboard from './pages/Dashboard';
+import CustomerList from './pages/CustomerList';
+import CustomerDetail from './pages/CustomerDetail';
+import FollowupList from './pages/FollowupList';
+import FollowupTasks from './pages/FollowupTasks';
+import Statistics from './pages/Statistics';
 
 export default function App() {
   return (

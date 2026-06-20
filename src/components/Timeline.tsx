@@ -1,11 +1,7 @@
 import { useState } from 'react';
 import { Camera, Clock, DollarSign, Image } from 'lucide-react';
 import type { Photoshoot } from '../../shared/types';
-import {
-  formatCurrency,
-  formatDate,
-  generatePlaceholderImage,
-} from '../utils';
+import { formatCurrency, formatDate, generatePlaceholderImage } from '../utils';
 
 interface TimelineProps {
   photoshoots: Photoshoot[];
@@ -52,19 +48,14 @@ export default function Timeline({ photoshoots }: TimelineProps) {
 
               <div
                 className={`photo-paper rounded-xl p-4 shadow-card transition-all duration-300 cursor-pointer ${
-                  isHovered || isSelected
-                    ? 'shadow-photo-hover -translate-y-1'
-                    : ''
+                  isHovered || isSelected ? 'shadow-photo-hover -translate-y-1' : ''
                 } ${isSelected ? 'ring-2 ring-caramel' : ''}`}
                 onClick={() => setSelectedShoot(isSelected ? null : shoot.id)}
               >
                 <div className="flex gap-4">
                   <div className="relative w-24 h-24 flex-shrink-0 overflow-hidden rounded-lg photo-frame">
                     <img
-                      src={generatePlaceholderImage(
-                        shoot.id.toString(),
-                        shoot.shootType
-                      )}
+                      src={generatePlaceholderImage(shoot.id.toString(), shoot.shootType)}
                       alt={shoot.packageName}
                       className="w-full h-full object-cover"
                       loading="lazy"
@@ -80,17 +71,13 @@ export default function Timeline({ photoshoots }: TimelineProps) {
                         <h4 className="font-display text-lg font-semibold text-warm-brown">
                           {shoot.shootType}
                         </h4>
-                        <p className="text-sm text-warm-brown/60">
-                          {shoot.packageName}
-                        </p>
+                        <p className="text-sm text-warm-brown/60">{shoot.packageName}</p>
                       </div>
                       <div className="text-right">
                         <p className="font-display text-xl font-bold text-caramel">
                           {formatCurrency(shoot.amount)}
                         </p>
-                        <p className="text-xs text-warm-brown/50">
-                          {shoot.photoCount} 张照片
-                        </p>
+                        <p className="text-xs text-warm-brown/50">{shoot.photoCount} 张照片</p>
                       </div>
                     </div>
 
